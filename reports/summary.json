@@ -1,0 +1,30 @@
+{
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "undefined": 0,
+  "pending": 0,
+  "ambiguous": 0,
+  "skipped": 0,
+  "durationMs": 4552,
+  "scenarios": [
+    {
+      "feature": "Sauce Demo Authentication",
+      "scenario": "EAT_SAUCE_DEMO_AUTHENTICATION_TC_01 - Successful login with valid credentials",
+      "file": "features\\sauce-demo-auth.feature",
+      "line": 3,
+      "status": "passed",
+      "tags": [],
+      "durationMs": 2688
+    },
+    {
+      "feature": "Sauce Demo Authentication",
+      "scenario": "EAT_SAUCE_DEMO_AUTHENTICATION_TC_08 - Login with empty password",
+      "file": "features\\sauce-demo-auth.feature",
+      "line": 9,
+      "status": "passed",
+      "tags": [],
+      "durationMs": 1864
+    }
+  ]
+}

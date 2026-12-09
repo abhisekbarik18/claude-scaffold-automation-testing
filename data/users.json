@@ -1,0 +1,8 @@
+{
+  "admin": { "username": "admin@example.com", "role": "admin" },
+  "invalid": { "username": "nobody@example.com", "password": "wrong-password" },
+  "list": [
+    { "username": "alice@example.com", "password": "Passw0rd!" },
+    { "username": "bob@example.com", "password": "Passw0rd!" }
+  ]
+}

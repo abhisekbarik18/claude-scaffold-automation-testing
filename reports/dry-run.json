@@ -1,0 +1,184 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "sauce-demo-authentication;eat_sauce_demo_authentication_tc_01---successful-login-with-valid-credentials",
+        "keyword": "Scenario",
+        "line": 3,
+        "name": "EAT_SAUCE_DEMO_AUTHENTICATION_TC_01 - Successful login with valid credentials",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "I am on the login page",
+            "match": {
+              "location": "src\\steps\\sauce-demo-auth.steps.ts:7"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 5,
+            "name": "I enter valid credentials",
+            "match": {
+              "location": "src\\steps\\sauce-demo-auth.steps.ts:11"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 6,
+            "name": "I click the login button",
+            "match": {
+              "location": "src\\steps\\sauce-demo-auth.steps.ts:17"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 7,
+            "name": "I should be logged in successfully",
+            "match": {
+              "location": "src\\steps\\sauce-demo-auth.steps.ts:21"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "sauce-demo-authentication;eat_sauce_demo_authentication_tc_08---login-with-empty-password",
+        "keyword": "Scenario",
+        "line": 9,
+        "name": "EAT_SAUCE_DEMO_AUTHENTICATION_TC_08 - Login with empty password",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 10,
+            "name": "the user is on the Sauce Demo login page \"https://www.saucedemo.com/\"",
+            "match": {
+              "location": "src\\steps\\sauce-demo-auth.steps.ts:28"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 11,
+            "name": "the user enters username \"standard_user\"",
+            "match": {
+              "location": "src\\steps\\sauce-demo-auth.steps.ts:32"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "the user clicks the login button",
+            "match": {
+              "location": "src\\steps\\sauce-demo-auth.steps.ts:42"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 13,
+            "name": "the user should see an error message \"Epic sadface: Password is required\"",
+            "match": {
+              "location": "src\\steps\\sauce-demo-auth.steps.ts:54"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "the user should remain on the login page",
+            "match": {
+              "location": "src\\steps\\sauce-demo-auth.steps.ts:60"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "sauce-demo-authentication",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Sauce Demo Authentication",
+    "tags": [],
+    "uri": "features\\sauce-demo-auth.feature"
+  }
+]

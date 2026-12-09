@@ -1,0 +1,34 @@
+{
+  "name": "pw-claude-scaffold",
+  "version": "1.0.0",
+  "description": "1. Copy `.claude/`, `.mcp.json`, `CLAUDE.md`, `.gitignore` into your project folder and open it in Claude Code (approve the `playwright` MCP server when prompted; Node ≥ 18). 2. Write scenarios in `features/*.feature` (Scenario or Scenario Outline), or paste them into the prompt. 3. Run: `/automate features/login.feature https://your-app.example.com`",
+  "main": "index.js",
+  "scripts": {
+    "test": "node scripts/run-tests.js",
+    "test:smoke": "node scripts/run-tests.js --tags @smoke",
+    "test:dry": "node scripts/check-steps.js",
+    "test:autoheal": "node scripts/auto-heal.js",
+    "typecheck": "tsc --noEmit",
+    "allure:generate": "allure generate reports/allure-results -o reports/allure-report --clean",
+    "allure:open": "npm run allure:generate && allure open reports/allure-report",
+    "allure:serve": "allure serve reports/allure-results",
+    "test:allure": "npm test && npm run allure:generate",
+    "allure:install-java": "echo \"Allure requires Java. Install Temurin 21 JDK: winget install EclipseAdoptium.Temurin.21.JDK\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.9.0",
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^26.6.6",
+    "allure-commandline": "^2.46.2",
+    "allure-cucumberjs": "^3.14.0",
+    "allure-playwright": "^3.14.0",
+    "dotenv": "^18.0.10",
+    "exceljs": "^1.7.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

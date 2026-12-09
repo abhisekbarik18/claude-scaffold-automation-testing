@@ -1,0 +1,124 @@
+{
+  "baseUrl": "https://www.saucedemo.com",
+  "timestamp": "2026-11-13T15:45:00.000Z",
+  "status": "complete",
+  "pages": [
+    {
+      "name": "LoginPage",
+      "url": "https://www.saucedemo.com",
+      "states": [
+        {
+          "name": "initial",
+          "description": "Login page loaded, empty credentials fields",
+          "elements": [
+            {
+              "name": "usernameInput",
+              "role": "textbox",
+              "label": "Username",
+              "selector": "[data-test='username']",
+              "locatorStrategy": "getByTestId",
+              "covered": true
+            },
+            {
+              "name": "passwordInput",
+              "role": "textbox",
+              "label": "Password",
+              "selector": "[data-test='password']",
+              "locatorStrategy": "getByTestId",
+              "covered": true
+            },
+            {
+              "name": "loginButton",
+              "role": "button",
+              "name": "Login",
+              "selector": "[data-test='login-button']",
+              "locatorStrategy": "getByTestId",
+              "covered": true
+            },
+            {
+              "name": "errorContainer",
+              "role": "alert",
+              "selector": "[data-test='error']",
+              "locatorStrategy": "getByTestId",
+              "covered": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "InventoryPage",
+      "url": "https://www.saucedemo.com/inventory.html",
+      "states": [
+        {
+          "name": "loggedIn",
+          "description": "User successfully logged in, inventory list visible",
+          "elements": [
+            {
+              "name": "inventoryContainer",
+              "role": "region",
+              "selector": "[data-test='inventory-container']",
+              "locatorStrategy": "getByTestId",
+              "covered": true
+            },
+            {
+              "name": "menuButton",
+              "role": "button",
+              "name": "Open Menu",
+              "selector": "[data-test='open-menu']",
+              "locatorStrategy": "getByTestId",
+              "covered": true
+            },
+            {
+              "name": "cartLink",
+              "role": "link",
+              "name": "Shopping Cart",
+              "selector": "[data-test='shopping-cart-link']",
+              "locatorStrategy": "getByTestId",
+              "covered": true
+            },
+            {
+              "name": "productSort",
+              "role": "combobox",
+              "label": "Product Sort",
+              "selector": "[data-test='product-sort-container']",
+              "locatorStrategy": "getByTestId",
+              "covered": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stepBindings": [
+    {
+      "step": "I am on the login page",
+      "page": "LoginPage",
+      "state": "initial",
+      "action": "navigate",
+      "covered": true
+    },
+    {
+      "step": "I enter valid credentials",
+      "page": "LoginPage",
+      "state": "initial",
+      "action": "fillCredentials",
+      "covered": true
+    },
+    {
+      "step": "I click the login button",
+      "page": "LoginPage",
+      "state": "initial",
+      "action": "clickLogin",
+      "covered": true
+    },
+    {
+      "step": "I should be logged in successfully",
+      "page": "InventoryPage",
+      "state": "loggedIn",
+      "action": "assertLoggedIn",
+      "covered": true
+    }
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,178 @@
+{
+  "feature": "Sauce Demo Authentication",
+  "featureFile": "features/sauce-demo-auth.feature",
+  "baseUrl": "https://www.saucedemo.com",
+  "counts": {
+    "features": 1,
+    "scenarios": 2,
+    "uniqueSteps": 9,
+    "pages": 2,
+    "states": 2
+  },
+  "stepCatalogue": [
+    {
+      "keyword": "Given",
+      "text": "I am on the login page",
+      "pattern": "I am on the login page",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:4",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "navigate"
+    },
+    {
+      "keyword": "When",
+      "text": "I enter valid credentials",
+      "pattern": "I enter valid credentials",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:5",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "fillCredentials"
+    },
+    {
+      "keyword": "And",
+      "text": "I click the login button",
+      "pattern": "I click the login button",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:6",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "clickLogin"
+    },
+    {
+      "keyword": "Then",
+      "text": "I should be logged in successfully",
+      "pattern": "I should be logged in successfully",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:7",
+      "covered": true,
+      "page": "InventoryPage",
+      "action": "assertLoggedIn"
+    },
+    {
+      "keyword": "Given",
+      "text": "the user is on the Sauce Demo login page \"https://www.saucedemo.com/\"",
+      "pattern": "the user is on the Sauce Demo login page {string}",
+      "parameters": ["https://www.saucedemo.com/"],
+      "sourceLocation": "features/sauce-demo-auth.feature:10",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "navigate"
+    },
+    {
+      "keyword": "When",
+      "text": "the user enters username \"standard_user\"",
+      "pattern": "the user enters username {string}",
+      "parameters": ["standard_user"],
+      "sourceLocation": "features/sauce-demo-auth.feature:11",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "fillUsername"
+    },
+    {
+      "keyword": "And",
+      "text": "the user clicks the login button",
+      "pattern": "the user clicks the login button",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:12",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "clickLogin"
+    },
+    {
+      "keyword": "Then",
+      "text": "the user should see an error message \"Epic sadface: Password is required\"",
+      "pattern": "the user should see an error message {string}",
+      "parameters": ["Epic sadface: Password is required"],
+      "sourceLocation": "features/sauce-demo-auth.feature:13",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "assertErrorMessage"
+    },
+    {
+      "keyword": "And",
+      "text": "the user should remain on the login page",
+      "pattern": "the user should remain on the login page",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:14",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "assertOnLoginPage"
+    }
+  ],
+  "pages": [
+    {
+      "name": "LoginPage",
+      "url": "https://www.saucedemo.com",
+      "states": [
+        {
+          "name": "initial",
+          "description": "Login page loaded, empty credentials fields",
+          "elements": [
+            { "name": "usernameInput", "role": "textbox", "label": "Username", "selector": "[data-test='username']" },
+            { "name": "passwordInput", "role": "textbox", "label": "Password", "selector": "[data-test='password']" },
+            { "name": "loginButton", "role": "button", "name": "Login", "selector": "[data-test='login-button']" },
+            { "name": "errorContainer", "role": "alert", "selector": "[data-test='error']" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "InventoryPage",
+      "url": "https://www.saucedemo.com/inventory.html",
+      "states": [
+        {
+          "name": "loggedIn",
+          "description": "User successfully logged in, inventory list visible",
+          "elements": [
+            { "name": "inventoryContainer", "role": "region", "selector": "[data-test='inventory-container']" },
+            { "name": "menuButton", "role": "button", "name": "Open Menu", "selector": "[data-test='open-menu']" },
+            { "name": "cartLink", "role": "link", "name": "Shopping Cart", "selector": "[data-test='shopping-cart-link']" },
+            { "name": "productSort", "role": "combobox", "label": "Product Sort", "selector": "[data-test='product-sort-container']" }
+          ]
+        }
+      ]
+    }
+  ],
+  "walkthrough": [
+    "Navigate to https://www.saucedemo.com (LoginPage.initial)",
+    "Fill username field with valid username",
+    "Fill password field with valid password",
+    "Click Login button",
+    "Verify navigation to InventoryPage.loggedIn state",
+    "Assert inventory container is visible",
+    "Assert URL contains /inventory.html",
+    "Navigate to https://www.saucedemo.com (LoginPage.initial)",
+    "Fill username field with standard_user",
+    "Leave password empty",
+    "Click Login button",
+    "Assert error message 'Epic sadface: Password is required' is visible",
+    "Assert user remains on login page (URL is /)"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "credentials",
+      "question": "The scenario uses 'valid credentials'. For saucedemo.com, the standard valid credentials are username='standard_user' and password='secret_sauce'. Should I use these, or do you have different test credentials?",
+      "blocking": true
+    },
+    {
+      "id": "q2",
+      "type": "destructive",
+      "question": "The login action is non-destructive (read-only authentication). No data modification occurs. Confirm this is acceptable?",
+      "blocking": false
+    },
+    {
+      "id": "q3",
+      "type": "mfa",
+      "question": "SauceDemo does not use MFA. Confirm no additional authentication factors are needed?",
+      "blocking": false
+    }
+  ],
+  "dataRequirements": {
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "source": "saucedemo.com standard test credentials"
+  }
+}
