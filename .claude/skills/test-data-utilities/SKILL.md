@@ -56,3 +56,19 @@ For example, use `{{excel:login.xlsx#Sheet1#TestCase=<case>#Username}}` in the r
 - Never hard-code secrets in features or code. Use `{{env.X}}`.
 - Never read `.env` directly in tool calls; the framework loads it at runtime.
 - Keep data files in `data/`: `.env` for environment values/secrets, JSON for nested fixtures, and Excel for tabular sets.
+
+## Run-control keys in `.env` (not secrets)
+
+`cucumber.js` and `scripts/run-tests.js` load `.env` themselves, so these work without exporting anything:
+
+```dotenv
+BASE_URL=https://www.saucedemo.com
+TAGS=@smoke and not @wip     # empty = all scenarios
+SCREENSHOTS=every            # every | failed | off
+ALLURE_REPORT=open           # open | generate | off (CI=true never opens)
+HEADED=0
+PARALLEL=1
+RETRIES=0
+```
+
+A shell value overrides `.env`, e.g. `TAGS=@regression npm test`. Ask the user to add new keys; never read `.env` yourself.

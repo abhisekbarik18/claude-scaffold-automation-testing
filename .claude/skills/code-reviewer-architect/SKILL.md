@@ -11,8 +11,8 @@ Review generated code against the scenario plan, exploration manifest, and exist
 
 ## Read first
 
-1. `.claude/artifacts/plan/scenario-plan.json`
-2. `.claude/artifacts/exploration/manifest.json`
+1. `artifacts/plan/scenario-plan.json`
+2. `artifacts/exploration/manifest.json`
 3. Newly generated or changed files, plus the nearest related examples in `src/pages`, `src/components`, `src/steps`, and `src/support`
 4. `git diff` when available; otherwise compare the task's changed-file list and current file contents
 
@@ -38,6 +38,8 @@ Do not read secrets or overwrite unrelated user changes. Do not open the browser
 ### Reliability and safety
 
 - Wait for a meaningful readiness signal; do not use fixed sleeps.
+- No actionability bypasses: `page.evaluate(...click())`, `dispatchEvent`, `force: true`, or raw `document.querySelector` in page objects. No `page.waitForSelector` with raw CSS when a manifest locator exists; use `expect(locator).toBeVisible()`.
+- New Cucumber hooks have a `name` (see `allure-reporting`).
 - Do not hard-code credentials, log secrets, read `.env` directly, or introduce broad catches and silent fallbacks.
 - Do not weaken assertions, change user features, bypass hooks, or modify unrelated files.
 - Avoid unnecessary dependencies, casts, configuration, and speculative code.

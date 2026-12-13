@@ -16,13 +16,15 @@ process.stdin.on('end', () => {
   let cmd = '';
   try { cmd = JSON.parse(raw)?.tool_input?.command ?? ''; } catch { process.exit(0); }
 
-  const isTestRun = /(npm\s+(run\s+)?test(:smoke)?\b|run-tests\.js|cucumber-js)/.test(cmd);
-  const isNotRun = /(test:dry|check-steps|--dry-run|-p\s+dry|--help|test:autoheal)/.test(cmd);
+  // Only commands that EXECUTE a run (at the start, or after && ; |) — not `cp scripts/run-tests.js …` or `grep cucumber-js`.
+  // Optional env-var prefixes (`RETRIES=0 TAGS= npm test`) are allowed; `test:unit`, `test:dry`, `test:autoheal` never match.
+  const isTestRun = /(^|&&|;|\|\|?)\s*(\w+=\S*\s+)*(npm\s+(run\s+)?test(:smoke|:allure|:scenario)?(?![\w:-])|node\s+scripts[\\/]run-tests\.js|npx\s+cucumber-js)/.test(cmd.trim());
+  const isNotRun = /(test:dry|test:unit|check-steps|--dry-run|-p\s+dry|--help|test:autoheal)/.test(cmd);
   if (!isTestRun || isNotRun) process.exit(0);
 
   const root = process.env.CLAUDE_PROJECT_DIR || process.cwd();
   const summaryFile = path.join(root, 'reports/summary.json');
-  const stateFile = path.join(root, '.claude/artifacts/heal-state.json');
+  const stateFile = path.join(root, 'reports/heal-state.json');
   if (!fs.existsSync(summaryFile) || Date.now() - fs.statSync(summaryFile).mtimeMs > 180_000) process.exit(0); // no fresh results
 
   let summary;

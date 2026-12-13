@@ -5,7 +5,8 @@ const fs = require('node:fs');
 
 fs.mkdirSync('reports', { recursive: true });
 fs.rmSync('reports/dry-run.json', { force: true });
-const r = spawnSync('npx', ['cucumber-js', '-p', 'dry', '--format', 'json:reports/dry-run.json', ...process.argv.slice(2)], { encoding: 'utf8', shell: process.platform === 'win32' });
+// TAGS='' so every feature is checked: the gate is about step definitions, not which scenarios a run selects.
+const r = spawnSync('npx', ['cucumber-js', '-p', 'dry', '--format', 'json:reports/dry-run.json', ...process.argv.slice(2)], { encoding: 'utf8', shell: process.platform === 'win32', env: { ...process.env, TAGS: '' } });
 if (!fs.existsSync('reports/dry-run.json')) { console.error(r.stderr || r.stdout); console.error('Dry run failed to start (config/syntax error in steps?).'); process.exit(1); }
 
 const missing = new Map();

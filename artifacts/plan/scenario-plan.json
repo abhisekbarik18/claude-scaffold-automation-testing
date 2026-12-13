@@ -1,0 +1,614 @@
+{
+  "feature": "Sauce Demo Authentication",
+  "featureFile": "features/sauce-demo-auth.feature",
+  "baseUrl": "https://www.saucedemo.com",
+  "counts": {
+    "features": 1,
+    "scenarios": 2,
+    "uniqueSteps": 9,
+    "pages": 2,
+    "states": 2
+  },
+  "stepCatalogue": [
+    {
+      "keyword": "Given",
+      "text": "I am on the login page",
+      "pattern": "I am on the login page",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:4",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "navigate"
+    },
+    {
+      "keyword": "When",
+      "text": "I enter valid credentials",
+      "pattern": "I enter valid credentials",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:5",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "fillCredentials"
+    },
+    {
+      "keyword": "And",
+      "text": "I click the login button",
+      "pattern": "I click the login button",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:6",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "clickLogin"
+    },
+    {
+      "keyword": "Then",
+      "text": "I should be logged in successfully",
+      "pattern": "I should be logged in successfully",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:7",
+      "covered": true,
+      "page": "InventoryPage",
+      "action": "assertLoggedIn"
+    },
+    {
+      "keyword": "Given",
+      "text": "the user is on the Sauce Demo login page \"https://www.saucedemo.com/\"",
+      "pattern": "the user is on the Sauce Demo login page {string}",
+      "parameters": [
+        "https://www.saucedemo.com/"
+      ],
+      "sourceLocation": "features/sauce-demo-auth.feature:10",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "navigate"
+    },
+    {
+      "keyword": "When",
+      "text": "the user enters username \"standard_user\"",
+      "pattern": "the user enters username {string}",
+      "parameters": [
+        "standard_user"
+      ],
+      "sourceLocation": "features/sauce-demo-auth.feature:11",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "fillUsername"
+    },
+    {
+      "keyword": "And",
+      "text": "the user clicks the login button",
+      "pattern": "the user clicks the login button",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:12",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "clickLogin"
+    },
+    {
+      "keyword": "Then",
+      "text": "the user should see an error message \"Epic sadface: Password is required\"",
+      "pattern": "the user should see an error message {string}",
+      "parameters": [
+        "Epic sadface: Password is required"
+      ],
+      "sourceLocation": "features/sauce-demo-auth.feature:13",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "assertErrorMessage"
+    },
+    {
+      "keyword": "And",
+      "text": "the user should remain on the login page",
+      "pattern": "the user should remain on the login page",
+      "parameters": [],
+      "sourceLocation": "features/sauce-demo-auth.feature:14",
+      "covered": true,
+      "page": "LoginPage",
+      "action": "assertOnLoginPage"
+    }
+  ],
+  "pages": [
+    {
+      "name": "LoginPage",
+      "url": "https://www.saucedemo.com",
+      "states": [
+        {
+          "name": "initial",
+          "description": "Login page loaded, empty credentials fields",
+          "elements": [
+            {
+              "name": "usernameInput",
+              "role": "textbox",
+              "label": "Username",
+              "selector": "[data-test='username']"
+            },
+            {
+              "name": "passwordInput",
+              "role": "textbox",
+              "label": "Password",
+              "selector": "[data-test='password']"
+            },
+            {
+              "name": "Login",
+              "role": "button",
+              "selector": "[data-test='login-button']"
+            },
+            {
+              "name": "errorContainer",
+              "role": "alert",
+              "selector": "[data-test='error']"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "InventoryPage",
+      "url": "https://www.saucedemo.com/inventory.html",
+      "states": [
+        {
+          "name": "loggedIn",
+          "description": "User successfully logged in, inventory list visible",
+          "elements": [
+            {
+              "name": "inventoryContainer",
+              "role": "region",
+              "selector": "[data-test='inventory-container']"
+            },
+            {
+              "name": "Open Menu",
+              "role": "button",
+              "selector": "[data-test='open-menu']"
+            },
+            {
+              "name": "Shopping Cart",
+              "role": "link",
+              "selector": "[data-test='shopping-cart-link']"
+            },
+            {
+              "name": "productSort",
+              "role": "combobox",
+              "label": "Product Sort",
+              "selector": "[data-test='product-sort-container']"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "walkthrough": [
+    "Navigate to https://www.saucedemo.com (LoginPage.initial)",
+    "Fill username field with valid username",
+    "Fill password field with valid password",
+    "Click Login button",
+    "Verify navigation to InventoryPage.loggedIn state",
+    "Assert inventory container is visible",
+    "Assert URL contains /inventory.html",
+    "Navigate to https://www.saucedemo.com (LoginPage.initial)",
+    "Fill username field with standard_user",
+    "Leave password empty",
+    "Click Login button",
+    "Assert error message 'Epic sadface: Password is required' is visible",
+    "Assert user remains on login page (URL is /)"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "credentials",
+      "question": "The scenario uses 'valid credentials'. For saucedemo.com, the standard valid credentials are username='standard_user' and password='secret_sauce'. Should I use these, or do you have different test credentials?",
+      "blocking": true
+    },
+    {
+      "id": "q2",
+      "type": "destructive",
+      "question": "The login action is non-destructive (read-only authentication). No data modification occurs. Confirm this is acceptable?",
+      "blocking": false
+    },
+    {
+      "id": "q3",
+      "type": "mfa",
+      "question": "SauceDemo does not use MFA. Confirm no additional authentication factors are needed?",
+      "blocking": false
+    }
+  ],
+  "dataRequirements": {
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "source": "saucedemo.com standard test credentials"
+  },
+  "scenarioPlans": {
+    "EAT_SAUCE_DEMO_SHOPPING_CART_TC_10": {
+      "feature": {
+        "file": "features/navigation.feature",
+        "scenarios": [
+          {
+            "name": "EAT_SAUCE_DEMO_SHOPPING_CART_TC_10 - Verify cart total calculation",
+            "outline": false,
+            "tags": [
+              "@navigation",
+              "@all",
+              "@wip"
+            ],
+            "lines": "21-31"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "Given",
+          "expression": "the user is on the sauce demo login page",
+          "intent": "navigation",
+          "examples": [
+            "features/navigation.feature:23"
+          ],
+          "page": "Login",
+          "covered": true,
+          "reused": "src/steps/navigation.steps.ts:9"
+        },
+        {
+          "kind": "Given",
+          "expression": "the user is logged in with username {string} and password {string}",
+          "intent": "setup",
+          "examples": [
+            "features/navigation.feature:24"
+          ],
+          "page": "Login",
+          "covered": true,
+          "reused": "src/steps/navigation.steps.ts:14 (registered via When; Cucumber keyword-agnostic)"
+        },
+        {
+          "kind": "Given",
+          "expression": "the user is on the products page",
+          "intent": "navigation",
+          "examples": [
+            "features/navigation.feature:25"
+          ],
+          "page": "Inventory",
+          "covered": false,
+          "note": "differs from existing 'the user should be redirected to the products page'"
+        },
+        {
+          "kind": "Given",
+          "expression": "the user has added {string} for ${float} to the cart",
+          "intent": "action",
+          "examples": [
+            "features/navigation.feature:26",
+            "features/navigation.feature:27"
+          ],
+          "page": "Inventory",
+          "covered": false
+        },
+        {
+          "kind": "When",
+          "expression": "the user views the cart",
+          "intent": "navigation",
+          "examples": [
+            "features/navigation.feature:28"
+          ],
+          "page": "Cart",
+          "covered": false
+        },
+        {
+          "kind": "When",
+          "expression": "user clicks on checkout button",
+          "intent": "action",
+          "examples": [
+            "features/navigation.feature:29"
+          ],
+          "page": "Cart",
+          "covered": false
+        },
+        {
+          "kind": "Then",
+          "expression": "the cart should show both items with correct individual prices",
+          "intent": "assertion",
+          "examples": [
+            "features/navigation.feature:30"
+          ],
+          "page": "Cart",
+          "covered": false,
+          "note": "ambiguous: ordering vs checkout click, and which page"
+        },
+        {
+          "kind": "Then",
+          "expression": "the checkout page should show the correct subtotal of ${float}",
+          "intent": "assertion",
+          "examples": [
+            "features/navigation.feature:31"
+          ],
+          "page": "CheckoutOverview",
+          "covered": false,
+          "note": "see blocking question q-tc10-1"
+        }
+      ],
+      "pages": [
+        {
+          "name": "Login",
+          "pathHint": "/",
+          "statesNeeded": [
+            "default"
+          ],
+          "elementsNeeded": [],
+          "covered": true
+        },
+        {
+          "name": "Inventory",
+          "pathHint": "/inventory.html",
+          "statesNeeded": [
+            "default",
+            "items-added"
+          ],
+          "elementsNeeded": [
+            "inventoryContainer (covered)",
+            "cartLink (covered)",
+            "Add to cart button per product (Backpack, Bike Light)",
+            "Remove button per product",
+            "product name links",
+            "product price text",
+            "cart badge count"
+          ],
+          "covered": false,
+          "note": "default covered; items-added state and add/remove/price/badge elements uncovered"
+        },
+        {
+          "name": "Cart",
+          "pathHint": "/cart.html",
+          "statesNeeded": [
+            "with-items"
+          ],
+          "elementsNeeded": [
+            "cart item rows",
+            "item name",
+            "item price",
+            "item quantity",
+            "Checkout button",
+            "Continue Shopping button"
+          ],
+          "covered": false
+        },
+        {
+          "name": "CheckoutInfo",
+          "pathHint": "/checkout-step-one.html",
+          "statesNeeded": [
+            "default"
+          ],
+          "elementsNeeded": [
+            "First Name",
+            "Last Name",
+            "Postal Code",
+            "Continue button"
+          ],
+          "covered": false,
+          "conditional": "only if q-tc10-1 option A/B"
+        },
+        {
+          "name": "CheckoutOverview",
+          "pathHint": "/checkout-step-two.html",
+          "statesNeeded": [
+            "default"
+          ],
+          "elementsNeeded": [
+            "overview item rows",
+            "item prices",
+            "Item total (subtotal) label",
+            "Tax label",
+            "Total label",
+            "Finish button",
+            "Cancel button"
+          ],
+          "covered": false,
+          "conditional": "only if q-tc10-1 option A/B"
+        }
+      ],
+      "walkthrough": [
+        {
+          "n": 1,
+          "page": "Login",
+          "do": "open /; login (covered, no capture)",
+          "destructive": false
+        },
+        {
+          "n": 2,
+          "page": "Inventory",
+          "do": "capture default elements still missing (Add to cart buttons, prices, names); click Add to cart for Sauce Labs Backpack and Sauce Labs Bike Light; capture items-added",
+          "destructive": false
+        },
+        {
+          "n": 3,
+          "page": "Cart",
+          "do": "click cartLink; capture with-items",
+          "destructive": false
+        },
+        {
+          "n": 4,
+          "page": "CheckoutInfo",
+          "do": "click Checkout; capture default (pending q-tc10-1)",
+          "destructive": false
+        },
+        {
+          "n": 5,
+          "page": "CheckoutInfo",
+          "do": "fill first/last/postal with data tokens, click Continue (pending q-tc10-1)",
+          "destructive": false
+        },
+        {
+          "n": 6,
+          "page": "CheckoutOverview",
+          "do": "capture default: item rows, Item total $39.98 (do NOT click Finish)",
+          "destructive": false
+        }
+      ],
+      "dataNeeds": [
+        "USER_NAME",
+        "USER_PASSWORD",
+        "CHECKOUT_FIRST_NAME",
+        "CHECKOUT_LAST_NAME",
+        "CHECKOUT_POSTAL_CODE (only if q-tc10-1 A/B)"
+      ],
+      "questions": [
+        {
+          "id": "q-tc10-1",
+          "blocking": true,
+          "question": "Scenario clicks checkout then asserts a 'checkout page' subtotal of $39.98. On saucedemo the subtotal exists only on /checkout-step-two.html after submitting first name, last name and postal code on /checkout-step-one.html. How to proceed? A) You add a step for entering checkout info and continuing (I do not edit the feature). B) I add framework-side handling so the checkout-page subtotal step fills default info and continues, using data tokens you name. C) Reinterpret: assert subtotal from cart (computed sum of cart prices) with no step-two visit. D) Leave the scenario as is; it is expected to fail/stay @wip."
+        },
+        {
+          "id": "q-tc10-2",
+          "blocking": false,
+          "question": "Step order: 'cart should show both items' is asserted after clicking checkout, so cart page is already left (now on step-one). Treat the cart-items assertion as reading the cart page, or the overview item rows? Default if unanswered: overview item rows on the current page."
+        }
+      ],
+      "status": "awaiting-exploration"
+    },
+    "EAT_SAUCE_DEMO_SHOPPING_CART_TC_12 - Accessing cart without authentication": {
+      "feature": {
+        "file": "features/shopping-cart.feature",
+        "scenarios": [
+          {
+            "name": "EAT_SAUCE_DEMO_SHOPPING_CART_TC_12 - Accessing cart without authentication",
+            "outline": false,
+            "tags": [],
+            "steps": [
+              {
+                "keyword": "Given",
+                "text": "the user is on the sauce demo login page",
+                "line": 4
+              },
+              {
+                "keyword": "And",
+                "text": "the user is not logged in",
+                "line": 5
+              },
+              {
+                "keyword": "When",
+                "text": "the user attempts to access the cart page directly",
+                "line": 6
+              },
+              {
+                "keyword": "Then",
+                "text": "the user should be redirected to the login page",
+                "line": 7
+              },
+              {
+                "keyword": "And",
+                "text": "the user should see an appropriate error message",
+                "line": 8
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "Given",
+          "expression": "the user is on the sauce demo login page",
+          "intent": "navigation",
+          "examples": [
+            "features/shopping-cart.feature:4"
+          ],
+          "dataTable": false,
+          "docString": false,
+          "page": "Login",
+          "covered": true,
+          "reuse": "src/steps/navigation.steps.ts"
+        },
+        {
+          "kind": "Given",
+          "expression": "the user is not logged in",
+          "intent": "setup",
+          "examples": [
+            "features/shopping-cart.feature:5"
+          ],
+          "dataTable": false,
+          "docString": false,
+          "page": "Login",
+          "covered": false,
+          "note": "no element; ensure no session (clear cookies/storage), no exploration needed"
+        },
+        {
+          "kind": "When",
+          "expression": "the user attempts to access the cart page directly",
+          "intent": "navigation",
+          "examples": [
+            "features/shopping-cart.feature:6"
+          ],
+          "dataTable": false,
+          "docString": false,
+          "page": "Cart",
+          "covered": false,
+          "note": "goto /cart.html"
+        },
+        {
+          "kind": "Then",
+          "expression": "the user should be redirected to the login page",
+          "intent": "assertion",
+          "examples": [
+            "features/shopping-cart.feature:7"
+          ],
+          "dataTable": false,
+          "docString": false,
+          "page": "Login",
+          "covered": false,
+          "note": "existing 'the user should remain on the login page' has different wording; not reused by expression, but may reuse LoginPage.assertOnLoginPage()"
+        },
+        {
+          "kind": "Then",
+          "expression": "the user should see an appropriate error message",
+          "intent": "assertion",
+          "examples": [
+            "features/shopping-cart.feature:8"
+          ],
+          "dataTable": false,
+          "docString": false,
+          "page": "Login",
+          "covered": false,
+          "note": "existing 'the user should see an error message {string}' does not match (no parameter)"
+        }
+      ],
+      "pages": [
+        {
+          "name": "Login",
+          "pathHint": "/",
+          "statesNeeded": [
+            "unauthenticated-redirect"
+          ],
+          "elementsNeeded": [
+            "username field",
+            "error message banner"
+          ],
+          "covered": false,
+          "note": "page + default state already in manifest per caller; only state unauthenticated-redirect is new"
+        },
+        {
+          "name": "Cart",
+          "pathHint": "/cart.html",
+          "statesNeeded": [],
+          "elementsNeeded": [],
+          "covered": false,
+          "note": "no page object needed; navigation by URL only, no element capture"
+        }
+      ],
+      "walkthrough": [
+        {
+          "n": 1,
+          "page": "Login",
+          "do": "fresh unauthenticated context; open /; verify default (already covered)",
+          "destructive": false
+        },
+        {
+          "n": 2,
+          "page": "Login",
+          "do": "goto /cart.html directly; capture final URL and error banner text as state unauthenticated-redirect",
+          "destructive": false
+        }
+      ],
+      "dataNeeds": [],
+      "questions": [],
+      "decisions": [
+        "'appropriate error message' asserted as the Login error banner ([data-test=\"error\"]) visible and text equal to value captured live in exploration (expected form: \"Epic sadface: You can only access '/cart.html' when you are logged in.\"); not hardcoded until captured",
+        "'redirected to the login page' asserted via URL ending in / and username field visible (LoginPage.assertOnLoginPage)",
+        "'not logged in' is setup only: clear cookies and storage on the context; no data needed"
+      ],
+      "status": "awaiting-exploration"
+    }
+  }
+}

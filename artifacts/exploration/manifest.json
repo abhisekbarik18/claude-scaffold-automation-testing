@@ -1,0 +1,84 @@
+{
+  "status": "complete",
+  "capturedAt": "2026-12-13T14:35:12.418Z",
+  "baseUrl": "https://www.saucedemo.com",
+  "session": { "tool": "playwright-mcp@0.0.86", "browser": "chromium", "headed": true, "driver": ".mcp.json (node node_modules/@playwright/mcp/cli.js)" },
+  "pages": [
+    {
+      "name": "Login",
+      "className": "LoginPage",
+      "path": "/",
+      "authRequired": false,
+      "readyIndicator": { "key": "loginButton", "locator": "getByRole('button', { name: 'Login' })" },
+      "frames": [],
+      "states": ["default", "validation-error"],
+      "screenshots": ["reports/exploration/login-default.png", "reports/exploration/login-validation-error.png"],
+      "elements": [
+        { "key": "usernameInput", "kind": "input", "role": "textbox", "name": "Username", "testId": "username", "locator": "getByRole('textbox', { name: 'Username' })", "unique": true, "container": "form \"Login\"", "states": ["default", "validation-error"] },
+        { "key": "passwordInput", "kind": "input", "role": "textbox", "name": "Password", "testId": "password", "locator": "getByRole('textbox', { name: 'Password' })", "unique": true, "container": "form \"Login\"", "states": ["default", "validation-error"] },
+        { "key": "loginButton", "kind": "button", "role": "button", "name": "Login", "testId": "login-button", "locator": "getByRole('button', { name: 'Login' })", "unique": true, "container": "form \"Login\"", "states": ["default", "validation-error"] },
+        { "key": "errorBanner", "kind": "text", "role": "alert", "name": "", "testId": "error", "locator": "getByRole('alert')", "unique": true, "states": ["validation-error"], "text": "Epic sadface: Password is required" },
+        { "key": "dismissErrorButton", "kind": "button", "role": "button", "name": "Dismiss error", "locator": "getByRole('button', { name: 'Dismiss error' })", "unique": true, "states": ["validation-error"] }
+      ],
+      "actions": [
+        { "name": "login", "params": ["username", "password"], "sequence": ["fill usernameInput <- username", "fill passwordInput <- password (sensitive)", "click loginButton"], "navigatesTo": "Inventory" },
+        { "name": "fillUsername", "params": ["username"], "sequence": ["fill usernameInput <- username"] },
+        { "name": "fillPassword", "params": ["password"], "sequence": ["fill passwordInput <- password (sensitive)"] },
+        { "name": "clickLogin", "params": [], "sequence": ["click loginButton"] }
+      ],
+      "getters": [{ "name": "getErrorText", "element": "errorBanner", "returns": "string" }],
+      "network": [],
+      "notes": ["Submitting with username only shows alert 'Epic sadface: Password is required' and stays on '/'.", "Page has 1 pre-existing console error on load (third-party)."]
+    },
+    {
+      "name": "Inventory",
+      "className": "InventoryPage",
+      "path": "/inventory.html",
+      "authRequired": true,
+      "readyIndicator": { "key": "inventoryContainer", "locator": "getByTestId('inventory-container')" },
+      "frames": [],
+      "states": ["default", "menu-open"],
+      "screenshots": ["reports/exploration/inventory-default.png", "reports/exploration/inventory-menu-open.png"],
+      "elements": [
+        { "key": "inventoryContainer", "kind": "container", "role": "generic", "name": "", "testId": "inventory-container", "locator": "getByTestId('inventory-container')", "unique": true, "states": ["default"], "notes": "no accessible role/name; test id is the only stable hook (count verified = 1)" },
+        { "key": "menuButton", "kind": "button", "role": "button", "name": "Open Menu", "locator": "getByRole('button', { name: 'Open Menu' })", "unique": true, "container": "banner", "states": ["default"] },
+        { "key": "cartLink", "kind": "button", "role": "button", "name": "Cart, empty", "locator": "getByRole('button', { name: /^Cart/ })", "unique": true, "container": "banner", "states": ["default"] },
+        { "key": "productSort", "kind": "select", "role": "combobox", "name": "Sort products", "locator": "getByRole('combobox', { name: 'Sort products' })", "unique": true, "states": ["default"] },
+        { "key": "sideMenu", "kind": "container", "role": "navigation", "name": "", "locator": "getByRole('navigation')", "unique": true, "states": ["menu-open"], "notes": "hidden (count 0 in a11y tree) until the menu is opened" },
+        { "key": "menuItemAllItems", "kind": "button", "role": "button", "name": "All Items", "locator": "getByRole('navigation').getByRole('button', { name: 'All Items' })", "unique": true, "container": "navigation", "states": ["menu-open"] },
+        { "key": "menuItemDynamicCatalog", "kind": "button", "role": "button", "name": "Dynamic Catalog", "locator": "getByRole('navigation').getByRole('button', { name: 'Dynamic Catalog' })", "unique": true, "container": "navigation", "states": ["menu-open"] },
+        { "key": "menuItemAbout", "kind": "link", "role": "link", "name": "About", "locator": "getByRole('navigation').getByRole('link', { name: 'About' })", "unique": true, "container": "navigation", "states": ["menu-open"], "href": "https://saucelabs.com/" },
+        { "key": "menuItemLogout", "kind": "button", "role": "button", "name": "Logout", "locator": "getByRole('navigation').getByRole('button', { name: 'Logout' })", "unique": true, "container": "navigation", "states": ["menu-open"] },
+        { "key": "menuItemResetAppState", "kind": "button", "role": "button", "name": "Reset App State", "locator": "getByRole('navigation').getByRole('button', { name: 'Reset App State' })", "unique": true, "container": "navigation", "states": ["menu-open"] },
+        { "key": "closeMenuButton", "kind": "button", "role": "button", "name": "Close Menu", "locator": "getByRole('button', { name: 'Close Menu' })", "unique": true, "states": ["menu-open"] }
+      ],
+      "actions": [
+        { "name": "clickHamburgerMenu", "params": [], "sequence": ["click menuButton", "expect closeMenuButton visible"], "navigatesTo": null }
+      ],
+      "getters": [],
+      "network": [],
+      "notes": ["Menu items are buttons except 'About' (link). App also shows 'Dynamic Catalog', which the feature does not list (assertion checks the listed items are visible, so it is not a failure)."]
+    }
+  ],
+  "components": [],
+  "stepBindings": [
+    { "step": "the user is on the sauce demo login page", "page": "Login", "action": "navigate" },
+    { "step": "the user is on the Sauce Demo login page {string}", "page": "Login", "action": "navigate" },
+    { "step": "I am on the login page", "page": "Login", "action": "navigate" },
+    { "step": "the user is logged in with username {string} and password {string}", "page": "Login", "action": "login" },
+    { "step": "I enter valid credentials", "page": "Login", "action": "fillCredentials" },
+    { "step": "the user enters username {string}", "page": "Login", "action": "fillUsername" },
+    { "step": "the user enters password {string}", "page": "Login", "action": "fillPassword" },
+    { "step": "I click the login button", "page": "Login", "action": "clickLogin" },
+    { "step": "the user clicks the login button", "page": "Login", "action": "clickLogin" },
+    { "step": "the user should see an error message {string}", "page": "Login", "getter": "getErrorText" },
+    { "step": "the user should remain on the login page", "page": "Login", "assertion": "loginButton visible and URL path '/'" },
+    { "step": "I should be logged in successfully", "page": "Inventory", "assertion": "inventoryContainer visible" },
+    { "step": "the user should be redirected to the products page", "page": "Inventory", "assertion": "URL contains /inventory.html" },
+    { "step": "the user should see the products catalog", "page": "Inventory", "element": "inventoryContainer" },
+    { "step": "the user clicks on the hamburger menu button", "page": "Inventory", "action": "clickHamburgerMenu" },
+    { "step": "the side navigation menu should open", "page": "Inventory", "element": "sideMenu" },
+    { "step": "the following menu items should be displayed:", "page": "Inventory", "assertion": "each listed item visible in sideMenu (menuItem* elements)" }
+  ],
+  "unresolved": []
+}

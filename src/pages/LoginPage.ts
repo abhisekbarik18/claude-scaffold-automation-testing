@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { InventoryPage } from './InventoryPage';
 
 /** Login page — generated from manifest */
 export class LoginPage extends BasePage {
@@ -17,8 +18,8 @@ export class LoginPage extends BasePage {
     super(page);
     this.usernameInput = page.getByPlaceholder('Username');
     this.passwordInput = page.getByPlaceholder('Password');
-    this.loginButton = page.locator('[data-test="login-button"]');
-    this.errorContainer = page.locator('[data-test="error"]');
+    this.loginButton = page.getByTestId('login-button');
+    this.errorContainer = page.getByTestId('error');
     this.readyIndicator = this.usernameInput;
   }
 
@@ -46,6 +47,15 @@ export class LoginPage extends BasePage {
   /** Click the login button. */
   async clickLogin(): Promise<void> {
     await this.click(this.loginButton, 'login button');
+  }
+
+  /** Perform login with username and password, returns InventoryPage. */
+  async login(username: string, password: string): Promise<InventoryPage> {
+    await this.fillCredentials(username, password);
+    await this.clickLogin();
+    const inventoryPage = new InventoryPage(this.page);
+    await inventoryPage.waitUntilLoaded();
+    return inventoryPage;
   }
 
   /** Get error message text if visible. */

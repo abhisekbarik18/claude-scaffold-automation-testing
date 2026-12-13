@@ -39,7 +39,7 @@ Generate an Outline table from a sheet: `npx ts-node scripts/examples-from-data.
 ## Auto-heal
 - **In Claude Code:** a hook runs after every `npm test`. If scenarios fail, Claude is told "AUTO-HEAL attempt n/3" and starts the healer by itself. Same failures 3× (or 10 total) ⇒ it stops and reports.
 - **Headless / CI / nightly:** `npm run test:autoheal` → run, on failure call `claude -p` to heal, re-run (`HEAL_ATTEMPTS`, default 3). Needs the Claude Code CLI installed and logged in.
-- To reset the auto-heal counter manually, delete `.claude/artifacts/heal-state.json` (a green run also resets it).
+- To reset the auto-heal counter manually, delete `reports/heal-state.json` (a green run also resets it).
 - Heals fix locators, waits, test data and missing steps. App defects are reported, never masked; assertions and `.feature` files are never changed.
 
 ## Run manually

@@ -9,8 +9,8 @@ Generate step definitions in the same pass as page objects. Do not start a separ
 
 ## Inputs
 
-- `.claude/artifacts/plan/scenario-plan.json`: unique planned steps.
-- `.claude/artifacts/exploration/manifest.json`: `stepBindings`, actions, and getters.
+- `artifacts/plan/scenario-plan.json`: unique planned steps.
+- `artifacts/exploration/manifest.json`: `stepBindings`, actions, and getters.
 - Existing `src/steps/**` and page objects in `src/pages`.
 
 ## Procedure
@@ -32,6 +32,22 @@ Then('I should see the error {string}', async function (this: CustomWorld, text:
 });
 ```
 
+Data table example (feature: `Then the following menu items should be displayed:` + `| All Items |` rows):
+```ts
+Then('the following menu items should be displayed:', async function (this: CustomWorld, table: DataTable) {
+  const expected = table.raw().map(([item]) => item);
+  expect(await this.pages.inventoryPage.menuItemNames()).toEqual(expect.arrayContaining(expected));
+});
+```
+(`import type { DataTable } from '@cucumber/cucumber'`. The page object returns the data; the step asserts.)
+
+## Avoid collisions
+
+Cucumber expressions are case-sensitive and must match exactly one definition.
+- Same intent, different case or article: widen the existing expression instead of adding one. Example: `the user is on the (sauce demo|Sauce Demo) login page` covers both spellings.
+- Same words, different parameter: `…login page` and `…login page {string}` are two distinct expressions; both may exist, but never let an optional group make them overlap.
+- Before adding a step, run `npm run test:dry`; "ambiguous" means two expressions match one line. Fix by narrowing, never by deleting a step another scenario uses.
+
 ## Rules
 
 - Use `function`, not an arrow, so Cucumber can bind `this` to `CustomWorld`. The lint hook rejects arrows.
@@ -41,7 +57,7 @@ Then('I should see the error {string}', async function (this: CustomWorld, text:
 - Put assertions in `Then`; use `Given` and `When` for setup and actions.
 - Supported parameters: `{string}`, `{int}`, `{float}`, `{word}`; use `dataTable.hashes()` for tables and a trailing `string` parameter for docstrings.
 - Store cross-step state in `this.scenario.<key>`, not module variables; scenarios may run in parallel.
-- Create the page-object method and step together. If the manifest does not support a step, emit a pending step with a `// BUILD-GAP: <missing evidence>` comment and add it to `reports/BUILD_GAPS.md`. The healer resolves it with one targeted inspection.
+- Create the page-object method and step together. If the manifest does not support a step, emit a pending step with a `// BUILD-GAP: <missing evidence>` comment and add `{ "step", "missing", "status": "open", "source": "builder" }` to that scenario plan's `buildGaps[]` (committed; `reports/BUILD_GAPS.md` is only a rendered copy). The healer resolves it with one targeted inspection.
 - Never edit feature files to fit a step. Adapt the step expression to the user's wording.
 
 ## Gate

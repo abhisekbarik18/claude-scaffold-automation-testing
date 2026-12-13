@@ -1,25 +1,24 @@
 ---
 name: page-object-derivation
-description: Generates Playwright page objects/components OFFLINE from .claude/artifacts/exploration/manifest.json and registers them in PageManager. Use after exploration is complete. Does not open the browser.
+description: Generates Playwright page objects/components OFFLINE from artifacts/exploration/manifest.json and registers them in PageManager. Use after exploration is complete. Does not open the browser.
 ---
 
 # Page-object derivation
 
 Generate page objects and components from the exploration manifest. Do not open the browser or infer missing app behavior. If the manifest lacks a required fact, report a build gap for `test-healing`.
 
+`npm run generate` produces the baseline classes. The field-to-code mapping lives in one place: `manifest-to-code`. This skill holds the rules for what the generator cannot do (frames, components, non-unique elements) and for reviewing its output.
+
 The `automation-builder` creates page objects and step definitions together in one pass. See `step-definition-generation` for step rules.
 
-## Manifest mapping
+## Hand-written parts
 
-| Manifest data | Generated code |
+| Manifest data | Code |
 |---|---|
-| `pages[].className`, `path` | `src/pages/<ClassName>.ts` extends `BasePage`; define `readonly path` |
-| `readyIndicator` | `protected readonly readyIndicator` |
-| `elements[]` | `readonly <key>: Locator` initialized in the constructor from the manifest locator |
 | `frames[]` | `readonly <name> = page.frameLocator(...)`; define contained element locators under it |
-| `actions[]` | Async intent methods using `this.click`, `fill`, `select`, or `check`; preserve built-in logging/waits and mark secret input `{ sensitive: true }` |
-| `getters[]` | Async getters for visible text/state; do not assert business outcomes here |
 | `components[]` | `src/components/<Name>Component.ts` receives a root `Locator`; pages compose components |
+| `unique: false` elements | A key-based accessor such as `rowFor(name)` scoped to a container |
+| Action that downloads a file | Return `this.clickAndDownload(locator, what)` (a `Download`); the step attaches it with `this.attachDownload` (`allure-reporting`) |
 
 ## Implementation rules
 
@@ -30,6 +29,50 @@ The `automation-builder` creates page objects and step definitions together in o
 - Register each page in `src/pages/PageManager.ts` at `// <pages:imports>` and `// <pages:getters>`. Preserve markers; use the existing lazy-getter pattern.
 - Keep Gherkin wording and scenario assertions out of page objects. `Then` steps own assertions.
 - Fix locator-lint feedback; do not bypass the hook.
+
+- Never use `page.evaluate` to click/fill, `page.waitForSelector` with raw CSS, or per-call timeouts above the defaults. Use the `BasePage` helpers and web-first `expect`.
+
+## Example: manifest page to class
+
+Manifest (abridged): `{ "className": "LoginPage", "path": "/", "readyIndicator": { "locator": "getByRole('button', { name: 'Login' })" }, "elements": [usernameInput, passwordInput, loginButton, errorBanner], "actions": [{ "name": "login", "sequence": ["fill usernameInput <- username", "fill passwordInput <- password (sensitive)", "click loginButton"], "navigatesTo": "Inventory" }], "getters": [{ "name": "errorMessage", "element": "errorBanner" }] }`
+
+```ts
+import type { Locator, Page } from '@playwright/test';
+import { BasePage } from './BasePage';
+import { InventoryPage } from './InventoryPage';
+
+/** Login page — generated from manifest (Login). */
+export class LoginPage extends BasePage {
+  readonly path = '/';
+  readonly usernameInput: Locator;
+  readonly passwordInput: Locator;
+  readonly loginButton: Locator;
+  readonly errorBanner: Locator;
+  protected readonly readyIndicator: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.usernameInput = page.getByRole('textbox', { name: 'Username' });
+    this.passwordInput = page.getByRole('textbox', { name: 'Password' });
+    this.loginButton = page.getByRole('button', { name: 'Login' });
+    this.errorBanner = page.getByTestId('error');
+    this.readyIndicator = this.loginButton;
+  }
+
+  /** Log in; resolves when the inventory page has loaded. */
+  async login(username: string, password: string): Promise<InventoryPage> {
+    await this.fill(this.usernameInput, username, 'username');
+    await this.fill(this.passwordInput, password, 'password', { sensitive: true });
+    await this.click(this.loginButton, 'login');
+    const next = new InventoryPage(this.page);
+    await next.waitUntilLoaded();
+    return next;
+  }
+
+  /** Visible error text. */
+  async errorMessage(): Promise<string> { return (await this.errorBanner.textContent())?.trim() ?? ''; }
+}
+```
 
 ## Completion check
 

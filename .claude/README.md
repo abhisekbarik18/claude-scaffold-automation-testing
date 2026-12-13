@@ -12,6 +12,12 @@ Keep project-wide guidance short. Put task detail where it loads only when neede
 | `settings.json` | Permissions, MCP and hook wiring | Changing tool access or events |
 | `artifacts/` | Generated plan, manifest and run state | Storing pipeline outputs |
 
+Two skills guard the runtime edges:
+- `mcp-browser-setup` (`npm run mcp:check`) makes sure exploration happens in a real headed browser. The explorer stops instead of guessing, and `npm run manifest:validate` rejects manifests without live evidence.
+- `allure-reporting` covers named hooks, per-step screenshots (`SCREENSHOTS`), and the Allure 3 report generated/opened after each run (`ALLURE_REPORT`).
+
+The enhancement plan and audit are in `docs/plan/`.
+
 Use concise, direct instructions. Keep each rule in one canonical place; link to a skill instead of copying its procedure into commands or agents. Commands orchestrate; agents execute; skills define how. Scope new rules to the narrowest task. Preserve user scenarios, secret handling, one-pass exploration, the typecheck/dry-run gate, and honest defect reporting.
 
 Generated page objects and steps pass through `code-reviewer-architect` before typecheck and step-definition gates. The review stays scoped to generated and directly affected files; `test-runner-healer` still owns full scenario runs.

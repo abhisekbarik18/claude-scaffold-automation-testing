@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
-/** Reference implementation — real page objects are generated from .claude/artifacts/exploration/manifest.json */
+/** Reference implementation — real page objects are generated from artifacts/exploration/manifest.json */
 export class ExamplePage extends BasePage {
   readonly path = '/';
   protected readonly readyIndicator: Locator;

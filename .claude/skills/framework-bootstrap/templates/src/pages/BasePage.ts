@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Download, type Locator, type Page } from '@playwright/test';
 import { Logger } from '../utils/logger';
 
 /**
@@ -46,6 +46,17 @@ export abstract class BasePage {
   protected async check(target: Locator, what: string, state = true) {
     this.log.info(`${state ? 'check' : 'uncheck'} ${what}`);
     await target.setChecked(state);
+  }
+
+  /**
+   * Clicks a control that starts a file download and returns the Download.
+   * Steps pass it to `this.attachDownload(download)` (CustomWorld) to save it and attach it to the Allure step.
+   */
+  protected async clickAndDownload(target: Locator, what: string): Promise<Download> {
+    this.log.info(`download via ${what}`);
+    const [download] = await Promise.all([this.page.waitForEvent('download'), target.click()]);
+    this.log.info(`downloaded ${download.suggestedFilename()}`);
+    return download;
   }
 
   async title(): Promise<string> { return this.page.title(); }

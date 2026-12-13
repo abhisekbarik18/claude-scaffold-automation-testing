@@ -1,0 +1,5 @@
+
+  - npm run allure:generate builds the report from reports/allure-results into reports/allure-report.
+  - npm run allure:open serves the built report at 127.0.0.1.
+  - npm run test:allure runs the tests, then generates and opens the report.
+  - npm test runs the tests and generates the report. It opens it unless ALLURE_REPORT or CI says otherwise.

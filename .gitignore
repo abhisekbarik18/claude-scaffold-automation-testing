@@ -1,6 +1,6 @@
 node_modules/
-# reports/
+reports/
 .env
 .auth/
-.claude/artifacts/mcp-output/
+reports/mcp-output/
 .claude/settings.local.json

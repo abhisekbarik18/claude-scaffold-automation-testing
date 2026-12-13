@@ -1,12 +1,17 @@
 {
   "mcpServers": {
     "playwright": {
-      "command": "npx",
+      "command": "node",
       "args": [
-        "@playwright/mcp@latest",
-        "--output-dir", ".claude/artifacts/mcp-output",
-        "--save-trace"
+        "node_modules/@playwright/mcp/cli.js",
+        "--browser", "chromium",
+        "--viewport-size", "1280x720",
+        "--output-dir", "reports/mcp-output"
       ]
+    },
+    "atlassian": {
+      "type": "sse",
+      "url": "https://mcp.atlassian.com/v1/sse"
     }
   }
 }
